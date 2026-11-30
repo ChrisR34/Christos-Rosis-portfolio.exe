@@ -56,8 +56,8 @@ main > section.section:not(.hero) .fill { flex: 0 0 auto; min-height: auto; heig
 /* the footer's links sit just under the close instead of at the screen's foot */
 footer.closing > .wrap { grid-template-rows: auto auto; align-content: start; padding: clamp(24px, 3.2vw, 48px); }
 @media (max-width: 639px) { footer.closing > .wrap { border-radius: 24px; padding: 22px; } }
-/* the footer's ground is the page's in both themes, so only the dark panel stands out, like the hero screen */
-footer.footer.closing { background: var(--p-bg); border-top: 0; }
+/* the footer has no ground of its own (the glass sheet shows through), so only the dark panel stands out, like the hero screen */
+footer.footer.closing { background: transparent; border-top: 0; }
 /* the code window's frame only as tall as the code, centred beside the roles */
 @media (min-width: 1024px) { #experience .grid { align-items: center; } #experience .frame--split { aspect-ratio: auto; height: 520px; } }
 @media (max-width: 639px) {
@@ -352,3 +352,30 @@ footer.closing .footer__col h3 { color: #00e5ff; text-shadow: 0 0 10px rgb(0 229
     translate .35s cubic-bezier(.22, 1, .36, 1), scale .35s cubic-bezier(.22, 1, .36, 1); }
   .picker:hover { translate: 0 -6px; scale: 1.012; }
 }
+
+/* one big glass sheet behind the whole page (hero, cards and footer sit on it) */
+body { position: relative; }
+main, footer.footer.closing { position: relative; z-index: 1; }
+body::before { content: ""; position: absolute; z-index: 0; pointer-events: none;
+  top: 10px; bottom: 16px; left: max(8px, calc((100% - var(--container)) / 2 - 40px)); right: max(8px, calc((100% - var(--container)) / 2 - 40px));
+  border: 5px solid rgb(0 229 255 / .12); border-radius: 40px 40px 48px 48px;
+  background:
+    radial-gradient(60% 30% at 0% 20%, rgb(0 229 255 / .07), transparent 70%),
+    radial-gradient(60% 30% at 100% 55%, rgb(10 165 191 / .08), transparent 70%),
+    radial-gradient(60% 30% at 0% 90%, rgb(0 110 130 / .08), transparent 70%),
+    linear-gradient(rgb(255 255 255 / .02), transparent 30%),
+    #071116;
+  box-shadow: 0 40px 120px rgb(0 0 0 / .6), inset 0 1px 0 rgb(255 255 255 / .04); }
+:root[data-theme="light"] body::before { background:
+    radial-gradient(60% 30% at 0% 20%, rgb(0 108 121 / .08), transparent 70%),
+    radial-gradient(60% 30% at 100% 55%, rgb(0 108 121 / .07), transparent 70%),
+    rgb(255 255 255 / .45);
+  border-color: rgb(0 108 121 / .14); box-shadow: 0 40px 120px rgb(23 35 51 / .12); }
+/* at the top of the page the bar is the sheet's head: the sheet's width, corners and edge, no fill of its own.
+   Scrolling down, the bar's own width/radius transition shrinks it back into the floating pill. Not while the phone menu is open. */
+:root .nav.is-floating.is-top:not(.is-open) { width: min(100% - 16px, var(--container) + 80px); border-radius: 40px 40px 0 0;
+  border-color: rgb(0 229 255 / .12); border-bottom-color: transparent; background: transparent; box-shadow: none; backdrop-filter: none; }
+:root[data-theme="light"] .nav.is-floating.is-top:not(.is-open) { border-color: rgb(0 108 121 / .14); border-bottom-color: transparent; background: transparent; box-shadow: none; }
+:root .nav.is-floating.is-top:not(.is-open) .nav__bar { padding-inline: 35px 27px; }
+/* no rubber-band bounce past the top, or the page (and the sheet) pulls away from the fixed bar */
+html, body { overscroll-behavior-y: none; }

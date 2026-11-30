@@ -112,6 +112,8 @@ if (!still) {
       const open = nav.querySelector(".nav__toggle[aria-expanded='true']") || nav.matches(":focus-within, :hover");
       // a little travel in one direction before it reacts, so small jitters do not flicker it
       travel = Math.sign(dy) === Math.sign(travel) ? travel + dy : dy;
+      // only at the very top does the fixed bar line up with the sheet's head; any scroll and it floats again
+      nav.classList.toggle("is-top", y <= 0);
       if (y < 80 || open) nav.classList.remove("is-tucked");
       else if (travel > 24) nav.classList.add("is-tucked");
       else if (travel < -8) nav.classList.remove("is-tucked");
