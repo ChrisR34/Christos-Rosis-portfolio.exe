@@ -247,20 +247,26 @@ footer.closing .footer__col h3 { color: #00e5ff; text-shadow: 0 0 10px rgb(0 229
 /* the top bar moves with the reader (site.js): it slides away scrolling down, glides back scrolling up,
    and past the hero condenses into a slimmer floating glass bar */
 .nav { transition: transform .55s cubic-bezier(.22, 1, .36, 1), top .55s cubic-bezier(.22, 1, .36, 1), left .55s cubic-bezier(.22, 1, .36, 1),
-  right .55s cubic-bezier(.22, 1, .36, 1), height .55s cubic-bezier(.22, 1, .36, 1), border-radius .55s ease, background-color .55s ease, box-shadow .55s ease; }
+  right .55s cubic-bezier(.22, 1, .36, 1), height .55s cubic-bezier(.22, 1, .36, 1), width .55s cubic-bezier(.22, 1, .36, 1),
+  border-radius .55s cubic-bezier(.22, 1, .36, 1), border-color .55s ease, background-color .55s ease, box-shadow .55s ease; }
 /* the bar's edges use the page content's own width formula (the kit's .wrap), so it lines up with the
    hero and every card at every screen size */
 .nav.is-floating { top: 10px; left: 0; right: 0; margin-inline: auto; width: min(100% - 2 * var(--gut), var(--container)); height: 56px;
   /* the hero's glass: same base, corner light and 5px edge, a little see-through so the blur shows */
-  border: 5px solid rgb(0 229 255 / .18); border-radius: 999px; backdrop-filter: blur(14px) saturate(1.3);
+  border: 5px solid rgb(0 229 255 / .18); border-radius: 28px; background: transparent;
+  box-shadow: 0 10px 40px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .05); }
+/* the glass fill sits on its own layer so it can fade in and out; inside the 5px edge (a layer under the content is
+   painted over the bar's own border), its corners the edge's inner curve (28px - 5px) */
+.nav.is-floating::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 23px; pointer-events: none;
   background:
     radial-gradient(30% 140% at 0% 0%, rgb(0 229 255 / .16), transparent 70%),
     radial-gradient(30% 140% at 100% 100%, rgb(10 165 191 / .18), transparent 70%),
     rgb(3 8 11 / .85);
-  box-shadow: 0 10px 40px rgb(0 0 0 / .35), inset 0 1px 0 rgb(255 255 255 / .05); }
-:root[data-theme="light"] .nav.is-floating { background: rgb(233 238 243 / .78); border-color: rgb(0 108 121 / .2); box-shadow: 0 10px 30px rgb(23 35 51 / .12); }
+  backdrop-filter: blur(14px) saturate(1.3); transition: opacity .55s ease; }
+:root[data-theme="light"] .nav.is-floating { border-color: rgb(0 108 121 / .2); box-shadow: 0 10px 30px rgb(23 35 51 / .12); }
+:root[data-theme="light"] .nav.is-floating::before { background: rgb(233 238 243 / .78); }
 /* inside: content from the left, and the last button sits concentric with the bar's rounded right end */
-.nav.is-floating .nav__bar { width: 100%; padding-inline: 20px 8px; }
+.nav.is-floating .nav__bar { width: 100%; padding-inline: 20px 8px; transition: padding .55s cubic-bezier(.22, 1, .36, 1); }
 .nav.is-floating .nav__bar .btn { height: 40px; min-height: 40px; padding-inline: 18px; border-radius: 999px; }
 .nav.is-tucked { transform: translateY(calc(-100% - 16px)); }
 @media (prefers-reduced-motion: reduce) { .nav { transition: none; } }
@@ -374,8 +380,9 @@ body::before { content: ""; position: absolute; z-index: 0; pointer-events: none
 /* at the top of the page the bar is the sheet's head: the sheet's width, corners and edge, no fill of its own.
    Scrolling down, the bar's own width/radius transition shrinks it back into the floating pill. Not while the phone menu is open. */
 :root .nav.is-floating.is-top:not(.is-open) { width: min(100% - 16px, var(--container) + 80px); border-radius: 40px 40px 0 0;
-  border-color: rgb(0 229 255 / .12); border-bottom-color: transparent; background: transparent; box-shadow: none; backdrop-filter: none; }
-:root[data-theme="light"] .nav.is-floating.is-top:not(.is-open) { border-color: rgb(0 108 121 / .14); border-bottom-color: transparent; background: transparent; box-shadow: none; }
+  border-color: rgb(0 229 255 / .12); border-bottom-color: transparent; box-shadow: none; }
+:root[data-theme="light"] .nav.is-floating.is-top:not(.is-open) { border-color: rgb(0 108 121 / .14); border-bottom-color: transparent; box-shadow: none; }
+.nav.is-floating:is(.is-top, .is-open)::before { opacity: 0; }
 :root .nav.is-floating.is-top:not(.is-open) .nav__bar { padding-inline: 35px 27px; }
 /* no rubber-band bounce past the top, or the page (and the sheet) pulls away from the fixed bar */
 html, body { overscroll-behavior-y: none; }
